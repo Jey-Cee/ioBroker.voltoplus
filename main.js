@@ -41,7 +41,7 @@ class Voltoplus extends utils.Adapter {
      */
     onUnload(callback) {
         try {
-            clearTimeout(this.timeout);
+            this.clearTimeout(this.timeout);
             callback();
             // eslint-disable-next-line @typescript-eslint/no-unused-vars
         } catch (e) {
@@ -88,7 +88,7 @@ class Voltoplus extends utils.Adapter {
             await this.setValues(idValueMap);
         }
 
-        this.timeout = setTimeout(() => {
+        this.timeout = this.setTimeout(() => {
             this.collectAndSetValues();
         }, 1000);
     }
